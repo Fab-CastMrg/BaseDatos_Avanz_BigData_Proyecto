@@ -63,6 +63,7 @@
     <Compile Include="Entidades\MovimientoInventario.cs" />
     <Compile Include="Entidades\MovimientoMateriaPrima.cs" />
     <Compile Include="Entidades\PagoVenta.cs" />
+    <Compile Include="Entidades\Produccion.cs" />
     <Compile Include="Entidades\ProductoVenta.cs" />
     <Compile Include="Entidades\Proveedor.cs" />
     <Compile Include="Entidades\RecetaItem.cs" />
