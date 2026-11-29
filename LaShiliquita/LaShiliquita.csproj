@@ -129,6 +129,7 @@
     <Compile Include="Negocio\ProveedorNegocio.cs" />
     <Compile Include="Negocio\ReporteNegocio.cs" />
     <Compile Include="Negocio\VentaNegocio.cs" />
+    <Compile Include="Presentacion\ExportadorReporte.cs" />
     <Compile Include="Presentacion\FrmCompra.cs">
       <SubType>Form</SubType>
     </Compile>
