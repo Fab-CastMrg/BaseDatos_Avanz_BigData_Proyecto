@@ -219,16 +219,16 @@ namespace LaShiliquita.Presentacion
             switch (modulo)
             {
                 case "Dashboard":
-                    aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se agrega en la Etapa 7.";
+                    aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se mostrará aqui.";
                     break;
                 case "Proveedores":
-                    aviso.Text = "Este módulo se desarrolla en la Etapa 5.";
+                    aviso.Text = "Este módulo está en desarrollo.";
                     break;
                 case "Caja":
-                    aviso.Text = "Este módulo se desarrolla en la Etapa 6.";
+                    aviso.Text = "Este módulo está en desarrollo.";
                     break;
                 case "Reportes":
-                    aviso.Text = "Este módulo se desarrolla en la Etapa 7.";
+                    aviso.Text = "Este módulo está en desarrollo.";
                     break;
             }
 
