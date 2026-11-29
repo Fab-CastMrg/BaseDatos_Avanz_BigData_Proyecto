@@ -70,6 +70,7 @@
     <Compile Include="Entidades\ProductoVenta.cs" />
     <Compile Include="Entidades\Proveedor.cs" />
     <Compile Include="Entidades\RecetaItem.cs" />
+    <Compile Include="Entidades\ResumenCaja.cs" />
     <Compile Include="Entidades\ResumenInventario.cs" />
     <Compile Include="Entidades\Rol.cs" />
     <Compile Include="Entidades\Sede.cs" />
