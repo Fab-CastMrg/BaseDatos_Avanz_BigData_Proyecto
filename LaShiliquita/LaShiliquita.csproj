@@ -58,6 +58,7 @@
     <Compile Include="Entidades\ConsumoMateria.cs" />
     <Compile Include="Entidades\DetalleCompra.cs" />
     <Compile Include="Entidades\ItemCarrito.cs" />
+    <Compile Include="Entidades\LoteProducido.cs" />
     <Compile Include="Entidades\LoteStock.cs" />
     <Compile Include="Entidades\MateriaPrima.cs" />
     <Compile Include="Entidades\MovimientoInventario.cs" />
