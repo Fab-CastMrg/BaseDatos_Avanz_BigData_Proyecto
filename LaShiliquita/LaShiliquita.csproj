@@ -94,6 +94,9 @@
     <Compile Include="Presentacion\FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Presentacion\FrmProduccion.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Presentacion\FrmProveedor.cs">
       <SubType>Form</SubType>
     </Compile>
