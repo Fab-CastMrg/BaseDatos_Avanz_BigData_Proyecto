@@ -10,8 +10,8 @@ using LaShiliquita.Utilidades;
 
 namespace LaShiliquita.Presentacion
 {
-    // Modulo de materia prima, con dos pestañas:
-    // Stock (materias primas, stock actual y operaciones) y Movimientos (historial).
+    // Modulo de materia prima y produccion, con tres pestañas:
+    // Stock (materias primas, stock actual y operaciones), Movimientos (historial) y Producción (lotes).
     // La interfaz se construye por codigo (no usa el diseñador).
     public class UcMateriaPrima : UserControl
     {
@@ -37,6 +37,8 @@ namespace LaShiliquita.Presentacion
         private ComboBox cboTipoMov;
         private DataGridView dgvMovimientos;
         private Label lblNotaMov;
+
+        private UcProduccion ucProduccion;
 
         public UcMateriaPrima()
         {
@@ -64,6 +66,7 @@ namespace LaShiliquita.Presentacion
             tabs.Font = Estilo.Fuente(10);
             tabs.TabPages.Add(ConstruirPestanaStock());
             tabs.TabPages.Add(ConstruirPestanaMovimientos());
+            tabs.TabPages.Add(ConstruirPestanaProduccion());
 
             // Fill primero y Bottom despues
             this.Controls.Add(tabs);
@@ -222,6 +225,30 @@ namespace LaShiliquita.Presentacion
             pagina.Controls.Add(pnlFiltros);
 
             return pagina;
+        }
+
+        private TabPage ConstruirPestanaProduccion()
+        {
+            TabPage pagina = new TabPage("Producción");
+            pagina.UseVisualStyleBackColor = false;
+            pagina.BackColor = Estilo.Fondo;
+            pagina.Padding = new Padding(8);
+
+            ucProduccion = new UcProduccion();
+            ucProduccion.Dock = DockStyle.Fill;
+            ucProduccion.ProduccionRegistrada += UcProduccion_ProduccionRegistrada;
+
+            pagina.Controls.Add(ucProduccion);
+
+            return pagina;
+        }
+
+        // Una produccion descuenta materia prima: se actualizan el stock y el historial de movimientos
+        private void UcProduccion_ProduccionRegistrada(object sender, EventArgs e)
+        {
+            CargarMaterias(MateriaSeleccionadaId());
+            CargarMovimientos();
+            Mensaje("Producción registrada: stock de materia prima actualizado.", false);
         }
 
         // ---------- Ayudas para crear controles ----------
