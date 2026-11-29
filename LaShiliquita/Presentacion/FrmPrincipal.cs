@@ -225,6 +225,14 @@ namespace LaShiliquita.Presentacion
                 return;
             }
 
+            if (modulo == "Reportes")
+            {
+                UcReportes reportes = new UcReportes();
+                reportes.Dock = DockStyle.Fill;
+                pnlContenido.Controls.Add(reportes);
+                return;
+            }
+
             if (modulo == "Usuarios")
             {
                 UcUsuarios usuarios = new UcUsuarios();
@@ -233,19 +241,13 @@ namespace LaShiliquita.Presentacion
                 return;
             }
 
-            // El resto muestra un aviso hasta que se desarrolle su etapa
+            // Cualquier otro modulo (no deberia ocurrir) muestra un aviso
             Label aviso = new Label();
             aviso.Dock = DockStyle.Top;
             aviso.Height = 60;
             aviso.Font = Estilo.Fuente(11);
             aviso.ForeColor = Estilo.TextoSuave;
-
-            switch (modulo)
-            {
-                case "Reportes":
-                    aviso.Text = "Este módulo se desarrolla en la Etapa 7.";
-                    break;
-            }
+            aviso.Text = "Este módulo no está disponible.";
 
             pnlContenido.Controls.Add(aviso);
         }
