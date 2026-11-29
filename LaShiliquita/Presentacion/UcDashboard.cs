@@ -255,6 +255,9 @@ namespace LaShiliquita.Presentacion
             Graficos.Chart chart = new Graficos.Chart();
             chart.BackColor = Color.White;
 
+            // El control Chart lanza una excepcion si el diseño le asigna una altura de 0 al armar la pantalla
+            chart.MinimumSize = new Size(120, 120);
+
             Graficos.ChartArea area = new Graficos.ChartArea("area");
             area.BackColor = Color.White;
 
