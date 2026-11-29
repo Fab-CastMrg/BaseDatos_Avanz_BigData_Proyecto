@@ -177,6 +177,14 @@ namespace LaShiliquita.Presentacion
             pnlContenido.Controls.Clear();
 
             // Modulos ya desarrollados
+            if (modulo == "Dashboard")
+            {
+                UcDashboard dashboard = new UcDashboard();
+                dashboard.Dock = DockStyle.Fill;
+                pnlContenido.Controls.Add(dashboard);
+                return;
+            }
+
             if (modulo == "Ventas")
             {
                 UcVentas ventas = new UcVentas();
@@ -234,9 +242,6 @@ namespace LaShiliquita.Presentacion
 
             switch (modulo)
             {
-                case "Dashboard":
-                    aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se agrega en la Etapa 7.";
-                    break;
                 case "Reportes":
                     aviso.Text = "Este módulo se desarrolla en la Etapa 7.";
                     break;
