@@ -55,6 +55,7 @@
     <Compile Include="Datos\ProveedorDatos.cs" />
     <Compile Include="Datos\UsuarioDatos.cs" />
     <Compile Include="Datos\VentaDatos.cs" />
+    <Compile Include="Entidades\CierreCaja.cs" />
     <Compile Include="Entidades\Compra.cs" />
     <Compile Include="Entidades\ConsumoMateria.cs" />
     <Compile Include="Entidades\DetalleCompra.cs" />
