@@ -75,6 +75,7 @@
     <Compile Include="Entidades\Proveedor.cs" />
     <Compile Include="Entidades\PuntoGrafico.cs" />
     <Compile Include="Entidades\RecetaItem.cs" />
+    <Compile Include="Entidades\ReporteResultado.cs" />
     <Compile Include="Entidades\ResumenCaja.cs" />
     <Compile Include="Entidades\ResumenDashboard.cs" />
     <Compile Include="Entidades\ResumenInventario.cs" />
