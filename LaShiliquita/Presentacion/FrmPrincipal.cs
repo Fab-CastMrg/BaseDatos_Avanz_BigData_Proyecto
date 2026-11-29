@@ -201,6 +201,14 @@ namespace LaShiliquita.Presentacion
                 return;
             }
 
+            if (modulo == "Proveedores")
+            {
+                UcProveedores proveedores = new UcProveedores();
+                proveedores.Dock = DockStyle.Fill;
+                pnlContenido.Controls.Add(proveedores);
+                return;
+            }
+
             if (modulo == "Usuarios")
             {
                 UcUsuarios usuarios = new UcUsuarios();
@@ -219,16 +227,13 @@ namespace LaShiliquita.Presentacion
             switch (modulo)
             {
                 case "Dashboard":
-                    aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se mostrará aqui.";
-                    break;
-                case "Proveedores":
-                    aviso.Text = "Este módulo está en desarrollo.";
+                    aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se agrega en la Etapa 7.";
                     break;
                 case "Caja":
-                    aviso.Text = "Este módulo está en desarrollo.";
+                    aviso.Text = "Este módulo se desarrolla en la Etapa 6.";
                     break;
                 case "Reportes":
-                    aviso.Text = "Este módulo está en desarrollo.";
+                    aviso.Text = "Este módulo se desarrolla en la Etapa 7.";
                     break;
             }
 
