@@ -85,6 +85,7 @@
     <Compile Include="Entidades\VentaDiaria.cs" />
     <Compile Include="Negocio\CajaNegocio.cs" />
     <Compile Include="Negocio\CompraNegocio.cs" />
+    <Compile Include="Negocio\DashboardNegocio.cs" />
     <Compile Include="Negocio\InventarioNegocio.cs" />
     <Compile Include="Negocio\MateriaPrimaNegocio.cs" />
     <Compile Include="Negocio\ProduccionNegocio.cs" />
