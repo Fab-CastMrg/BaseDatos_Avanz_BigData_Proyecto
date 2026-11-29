@@ -72,6 +72,7 @@
     <Compile Include="Entidades\ResumenInventario.cs" />
     <Compile Include="Entidades\Rol.cs" />
     <Compile Include="Entidades\Sede.cs" />
+    <Compile Include="Entidades\TipoMovimiento.cs" />
     <Compile Include="Entidades\Venta.cs" />
     <Compile Include="Negocio\CompraNegocio.cs" />
     <Compile Include="Negocio\InventarioNegocio.cs" />
