@@ -62,6 +62,7 @@
     <Compile Include="Entidades\LoteProducido.cs" />
     <Compile Include="Entidades\LoteStock.cs" />
     <Compile Include="Entidades\MateriaPrima.cs" />
+    <Compile Include="Entidades\MovimientoCaja.cs" />
     <Compile Include="Entidades\MovimientoInventario.cs" />
     <Compile Include="Entidades\MovimientoMateriaPrima.cs" />
     <Compile Include="Entidades\PagoVenta.cs" />
