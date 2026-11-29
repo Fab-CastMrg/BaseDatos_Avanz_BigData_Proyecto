@@ -51,6 +51,7 @@
     <Compile Include="Datos\CajaDatos.cs" />
     <Compile Include="Datos\CompraDatos.cs" />
     <Compile Include="Datos\Conexion.cs" />
+    <Compile Include="Datos\DashboardDatos.cs" />
     <Compile Include="Datos\InventarioDatos.cs" />
     <Compile Include="Datos\MateriaPrimaDatos.cs" />
     <Compile Include="Datos\ProduccionDatos.cs" />
