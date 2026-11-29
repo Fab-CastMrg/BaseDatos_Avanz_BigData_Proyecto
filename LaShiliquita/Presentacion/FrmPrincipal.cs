@@ -209,6 +209,14 @@ namespace LaShiliquita.Presentacion
                 return;
             }
 
+            if (modulo == "Caja")
+            {
+                UcCaja caja = new UcCaja();
+                caja.Dock = DockStyle.Fill;
+                pnlContenido.Controls.Add(caja);
+                return;
+            }
+
             if (modulo == "Usuarios")
             {
                 UcUsuarios usuarios = new UcUsuarios();
@@ -228,9 +236,6 @@ namespace LaShiliquita.Presentacion
             {
                 case "Dashboard":
                     aviso.Text = "Bienvenido, " + Sesion.UsuarioActual.Nombres + ". El resumen del día se agrega en la Etapa 7.";
-                    break;
-                case "Caja":
-                    aviso.Text = "Este módulo se desarrolla en la Etapa 6.";
                     break;
                 case "Reportes":
                     aviso.Text = "Este módulo se desarrolla en la Etapa 7.";
