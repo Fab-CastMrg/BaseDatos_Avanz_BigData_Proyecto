@@ -179,6 +179,9 @@
     <Compile Include="Presentacion\UcProveedores.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="Presentacion\UcReportes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Presentacion\UcUsuario.cs">
       <SubType>UserControl</SubType>
     </Compile>
