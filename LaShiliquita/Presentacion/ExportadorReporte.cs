@@ -132,6 +132,9 @@ namespace LaShiliquita.Presentacion
             private XBrush totales = new XSolidBrush(XColor.FromArgb(236, 227, 214));
             private XBrush rojoClaro = new XSolidBrush(XColor.FromArgb(254, 226, 226));
 
+            private List<XImage> imagenesPdf = new List<XImage>();
+            private List<string> archivosTemporales = new List<string>();
+
             private double[] anchos = null;
             private string[] encabezados = null;
             private bool[] numericas = null;
@@ -207,6 +210,25 @@ namespace LaShiliquita.Presentacion
                     gfx = null;
                 }
                 Documento.Dispose();
+
+                foreach (XImage xi in imagenesPdf)
+                {
+                    xi.Dispose();
+                }
+                imagenesPdf.Clear();
+
+                foreach (string ruta in archivosTemporales)
+                {
+                    try
+                    {
+                        File.Delete(ruta);
+                    }
+                    catch (IOException)
+                    {
+                        // Un temporal que no se pueda borrar no afecta al PDF
+                    }
+                }
+                archivosTemporales.Clear();
             }
 
             // Recorta con "..." un texto que no cabe en el ancho dado
@@ -414,9 +436,15 @@ namespace LaShiliquita.Presentacion
                     NuevaPagina();
                 }
 
-                XImage xi = XImage.FromGdiPlusImage(imagen);
+                // Se pasa por un archivo PNG temporal (XImage.FromFile existe en todas las versiones de PDFsharp).
+                // La imagen y el archivo se liberan en Liberar(), despues de guardar el PDF.
+                string temporal = Path.Combine(Path.GetTempPath(), "shiliquita_" + Guid.NewGuid().ToString("N") + ".png");
+                imagen.Save(temporal, System.Drawing.Imaging.ImageFormat.Png);
+                archivosTemporales.Add(temporal);
+
+                XImage xi = XImage.FromFile(temporal);
+                imagenesPdf.Add(xi);
                 gfx.DrawImage(xi, Margen, y, ancho, alto);
-                xi.Dispose();
 
                 y += alto + 8;
             }
