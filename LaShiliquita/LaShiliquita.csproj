@@ -68,6 +68,7 @@
     <Compile Include="Entidades\Rol.cs" />
     <Compile Include="Entidades\Sede.cs" />
     <Compile Include="Entidades\Venta.cs" />
+    <Compile Include="Negocio\CompraNegocio.cs" />
     <Compile Include="Negocio\InventarioNegocio.cs" />
     <Compile Include="Negocio\MateriaPrimaNegocio.cs" />
     <Compile Include="Negocio\ProveedorNegocio.cs" />
