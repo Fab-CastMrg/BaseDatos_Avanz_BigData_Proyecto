@@ -91,6 +91,9 @@
     <Compile Include="Presentacion\FrmMateriaPrima.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Presentacion\FrmMovimientoCaja.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Presentacion\FrmMovimientoInventario.cs">
       <SubType>Form</SubType>
     </Compile>
