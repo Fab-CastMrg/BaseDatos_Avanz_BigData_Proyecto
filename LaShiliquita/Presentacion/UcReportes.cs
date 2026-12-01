@@ -80,10 +80,12 @@ namespace LaShiliquita.Presentacion
             // Grafico (Right): solo se ve si el reporte tiene grafico
             chart = GraficoReporte.Crear();
             chart.Dock = DockStyle.Fill;
+            chart.Cursor = Cursors.Hand;
+            chart.DoubleClick += Chart_DoubleClick;
 
             pnlGrafico = new Panel();
             pnlGrafico.Dock = DockStyle.Right;
-            pnlGrafico.Width = 500;
+            pnlGrafico.Width = 600;
             pnlGrafico.Padding = new Padding(10);
             pnlGrafico.BackColor = Color.White;
             pnlGrafico.Visible = false;
@@ -212,6 +214,47 @@ namespace LaShiliquita.Presentacion
             this.Controls.Add(lblMensaje);
             this.Controls.Add(pnlTitulo);
             this.Controls.Add(pnlFiltros);
+
+            this.Resize += delegate { AjustarAnchoGrafico(); };
+        }
+
+        // El grafico ocupa cerca de la mitad del ancho disponible (la tabla conserva el resto)
+        private void AjustarAnchoGrafico()
+        {
+            int ancho = (int)(this.Width * 0.5);
+            if (ancho < 520)
+            {
+                ancho = 520;
+            }
+            if (ancho > this.Width - 380)
+            {
+                ancho = Math.Max(300, this.Width - 380);
+            }
+            pnlGrafico.Width = ancho;
+        }
+
+        // Doble clic en el grafico: se abre en una ventana grande para analizarlo con calma
+        private void Chart_DoubleClick(object sender, EventArgs e)
+        {
+            if (resultadoActual == null || resultadoActual.TipoGrafico == ReporteResultado.SinGrafico || resultadoActual.Grafico.Count == 0)
+            {
+                return;
+            }
+
+            using (Form ventana = new Form())
+            {
+                ventana.Text = resultadoActual.Titulo;
+                ventana.StartPosition = FormStartPosition.CenterParent;
+                ventana.Size = new Size(1100, 760);
+                ventana.BackColor = Color.White;
+
+                Graficos.Chart grande = GraficoReporte.Crear();
+                grande.Dock = DockStyle.Fill;
+                ventana.Controls.Add(grande);
+                GraficoReporte.Cargar(grande, resultadoActual, true);
+
+                ventana.ShowDialog(this);
+            }
         }
 
         // ---------- Ayudas para crear controles ----------

@@ -38,8 +38,10 @@ namespace LaShiliquita.Presentacion
             chart.ChartAreas.Add(area);
 
             Graficos.Legend leyenda = new Graficos.Legend("leyenda");
-            leyenda.Docking = Graficos.Docking.Right;
-            leyenda.Font = Estilo.Fuente(9);
+            leyenda.Docking = Graficos.Docking.Bottom;
+            leyenda.Alignment = StringAlignment.Center;
+            leyenda.TableStyle = Graficos.LegendTableStyle.Wide;
+            leyenda.Font = Estilo.Fuente(10);
             leyenda.BackColor = Color.White;
             leyenda.Enabled = false;
             chart.Legends.Add(leyenda);
@@ -63,6 +65,18 @@ namespace LaShiliquita.Presentacion
 
             bool circular = (r.TipoGrafico == ReporteResultado.GraficoPastel || r.TipoGrafico == ReporteResultado.GraficoDona);
             leyenda.Enabled = circular;
+
+            // Los graficos circulares ocupan casi todo el espacio; la leyenda va abajo
+            if (circular)
+            {
+                area.Position = new Graficos.ElementPosition(2, 8, 96, 74);
+                area.InnerPlotPosition = new Graficos.ElementPosition(8, 6, 84, 88);
+            }
+            else
+            {
+                area.Position.Auto = true;
+                area.InnerPlotPosition.Auto = true;
+            }
 
             if (conTitulo && r.TituloGrafico != "")
             {
@@ -93,6 +107,8 @@ namespace LaShiliquita.Presentacion
                 serie.ChartType = (r.TipoGrafico == ReporteResultado.GraficoDona) ? Graficos.SeriesChartType.Doughnut : Graficos.SeriesChartType.Pie;
                 serie.Legend = "leyenda";
                 serie["PieLabelStyle"] = "Outside";
+                serie.Font = Estilo.FuenteNegrita(10);
+                serie.ToolTip = "#VALX: S/ #VAL{N2} (#PERCENT{P1})";
                 serie["PieLineColor"] = "Gray";
                 if (r.TipoGrafico == ReporteResultado.GraficoDona)
                 {
@@ -111,7 +127,7 @@ namespace LaShiliquita.Presentacion
                     punto.LegendText = p.Etiqueta;
 
                     decimal porcentaje = (total > 0) ? Math.Round(p.Valor / total * 100, 0) : 0;
-                    punto.Label = (porcentaje >= 3) ? porcentaje.ToString("0", CultureInfo.InvariantCulture) + "%" : "";
+                    punto.Label = (porcentaje >= 4) ? porcentaje.ToString("0", CultureInfo.InvariantCulture) + "%" : "";
                 }
             }
             else
@@ -128,12 +144,14 @@ namespace LaShiliquita.Presentacion
 
                 if (linea)
                 {
+                    serie.ToolTip = "#VALX: #VAL{N2}";
                     serie.ChartType = Graficos.SeriesChartType.Line;
                     serie.BorderWidth = 3;
                     serie.Color = Estilo.Caramelo;
                 }
                 else
                 {
+                    serie.ToolTip = "#VALX: #VAL{N2}";
                     serie.ChartType = Graficos.SeriesChartType.Column;
                     serie.Color = Estilo.Caramelo;
                     serie["PointWidth"] = "0.6";
